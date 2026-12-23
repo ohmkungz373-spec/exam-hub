@@ -41,8 +41,7 @@ const docFiles = fs.readdirSync(SUBJECT_DIR)
   .sort();
 
 if (!docFiles.length) {
-  console.error(`[build] ไม่พบไฟล์วิชา .html ใน ${SUBJECT_DIR}`);
-  process.exit(1); // ให้ build ล้มชัดเจน ดีกว่า deploy เว็บเปล่า
+  console.warn(`[build] ยังไม่มีไฟล์วิชา .html ใน ${SUBJECT_DIR} → deploy หน้าเว็บแบบไม่มีวิชา`);
 }
 
 // เริ่มสะอาดทุกครั้ง
