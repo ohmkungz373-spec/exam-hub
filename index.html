@@ -163,7 +163,7 @@ body:not(.in-page) .float-one{top:105px}.float-two{top:205px;right:95px!importan
 @keyframes floatCard{50%{transform:translateY(-7px)}}
 body:not(.in-page) .hub-tools{position:relative}
 body:not(.in-page) .hub-welcome{position:relative;overflow:hidden}
-body:not(.in-page) .hub-welcome:after{content:'✦';position:absolute;right:18px;top:-18px;font-size:80px;color:#eef2ff;transform:rotate(15deg);z-index:0}
+body:not(.in-page) .hub-welcome:after{content:'';position:absolute;right:18px;top:-8px;width:60px;height:60px;background:#eef2ff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);transform:rotate(15deg);z-index:0}
 body:not(.in-page) .hub-welcome>*{position:relative;z-index:1}
 body:not(.in-page) .subject-search{position:relative}
 body:not(.in-page) .subject-search:before{content:'กดเพื่อค้นหาเร็ว';position:absolute;right:52px;top:-22px;font-size:10px;color:#98a2b3;font-weight:700;opacity:0;transition:.2s;pointer-events:none}
@@ -194,25 +194,48 @@ body:not(.in-page) footer{padding-top:32px}
 }
 </style>
 
+
+<style id="css-icons">
+.ci{display:inline-block;position:relative;width:1em;height:1em;flex:none;vertical-align:-.125em;font-style:normal}
+.ci:before,.ci:after{content:"";position:absolute}
+.ci-book:before,.ci-book:after{top:.14em;width:.47em;height:.7em;background:currentColor}
+.ci-book:before{left:0;border-radius:.1em .04em .04em .1em;transform:skewY(12deg)}
+.ci-book:after{right:0;border-radius:.04em .1em .1em .04em;transform:skewY(-12deg);opacity:.7}
+.ci-rocket:before{left:.29em;top:0;width:.42em;height:.76em;background:currentColor;border-radius:50% 50% 20% 20%}
+.ci-rocket:after{left:.08em;bottom:0;width:.84em;height:.38em;background:currentColor;clip-path:polygon(0 100%,30% 0,40% 60%,60% 60%,70% 0,100% 100%,65% 75%,50% 100%,35% 75%)}
+.ci-bolt:before{inset:0;background:currentColor;clip-path:polygon(58% 0,18% 56%,46% 56%,38% 100%,84% 40%,55% 40%)}
+.ci-spark:before{inset:0;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.ci-check:before{left:.3em;top:.05em;width:.28em;height:.6em;border:solid currentColor;border-width:0 .16em .16em 0;transform:rotate(45deg)}
+.ci-cal:before{inset:.1em .05em .02em;border:.1em solid currentColor;border-top-width:.27em;border-radius:.16em}
+.ci-cal:after{left:.3em;top:.55em;width:.16em;height:.16em;background:currentColor;box-shadow:.24em 0 currentColor}
+.ci-search:before{left:.04em;top:.04em;width:.48em;height:.48em;border:.11em solid currentColor;border-radius:50%}
+.ci-search:after{left:.57em;top:.68em;width:.4em;height:.12em;background:currentColor;border-radius:1em;transform:rotate(45deg)}
+.ci-next:before,.ci-up:before{left:.25em;top:.25em;width:.4em;height:.4em;border:solid currentColor;border-width:.13em .13em 0 0;transform:rotate(45deg)}
+.ci-up:before{top:.35em;transform:rotate(-45deg)}
+.ci-x:before,.ci-x:after{left:.05em;top:.44em;width:.9em;height:.12em;background:currentColor;transform:rotate(45deg)}
+.ci-x:after{transform:rotate(-45deg)}
+.subj{width:40px;height:40px;border-radius:13px 13px 13px 4px;display:grid;place-items:center;color:#fff;font:700 17px/1 "IBM Plex Sans Thai",sans-serif;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.16)}
+.subj .ci{font-size:22px}
+</style>
 </head>
 <body id="home">
 <header class="top">
   <div class="top-in">
-    <div class="logo">📖 EXAM <span>HUB</span></div>
+    <div class="logo"><i class="ci ci-book" aria-hidden="true"></i> EXAM <span>HUB</span></div>
   </div>
 </header>
 
 <section class="hero">
   <div class="hero-in">
-    <span class="kicker">✦ ศูนย์รวมแนวข้อสอบ ม.4</span>
+    <span class="kicker"><i class="ci ci-spark" aria-hidden="true"></i> ศูนย์รวมแนวข้อสอบ ม.4</span>
     <h1>EXAM HUB<br>รวมสรุปทุกวิชา</h1>
     <p>เลือกวิชา แล้วเปิดบทเรียนที่ต้องการได้ทันที พร้อมสรุปและแบบฝึกหัดในแต่ละวิชา</p>
     <div class="hero-actions">
-      <button class="hero-cta primary" type="button" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">🚀 เริ่มเรียนเลย</button>
-      <button class="hero-cta ghost" type="button" onclick="document.getElementById('subjectSearch').focus();document.getElementById('subjectSearch').scrollIntoView({behavior:'smooth',block:'center'})">⌕ ค้นหาวิชา</button>
+      <button class="hero-cta primary" type="button" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})"><i class="ci ci-rocket" aria-hidden="true"></i> เริ่มเรียนเลย</button>
+      <button class="hero-cta ghost" type="button" onclick="document.getElementById('subjectSearch').focus();document.getElementById('subjectSearch').scrollIntoView({behavior:'smooth',block:'center'})"><i class="ci ci-search" aria-hidden="true"></i> ค้นหาวิชา</button>
     </div>
-    <div class="hero-float float-one"><span>⚡</span><b>เริ่มได้ทันที</b><small>แตะวิชาแล้วเข้าเรียน</small></div>
-    <div class="hero-float float-two"><span>✓</span><b>พร้อมสอบ</b><small>สรุป + แบบฝึกหัด</small></div>
+    <div class="hero-float float-one"><span><i class="ci ci-bolt" aria-hidden="true"></i></span><b>เริ่มได้ทันที</b><small>แตะวิชาแล้วเข้าเรียน</small></div>
+    <div class="hero-float float-two"><span><i class="ci ci-check" aria-hidden="true"></i></span><b>พร้อมสอบ</b><small>สรุป + แบบฝึกหัด</small></div>
     <div class="stats">
       <div class="stat"><b id="statSubjects">0</b><span>วิชา</span></div>
       <div class="stat"><b id="statTopics">0</b><span>บทเนื้อหา</span></div>
@@ -223,7 +246,7 @@ body:not(.in-page) footer{padding-top:32px}
 
 <main class="wrap">
   <div class="hub-tools">
-    <div class="subject-search"><span>⌕</span><input id="subjectSearch" type="search" placeholder="ค้นหาวิชา เช่น ภาษาไทย, ภาษาอังกฤษ..." autocomplete="off"><button id="clearSearch" type="button" aria-label="ล้างการค้นหา">×</button></div>
+    <div class="subject-search"><span><i class="ci ci-search" aria-hidden="true"></i></span><input id="subjectSearch" type="search" placeholder="ค้นหาวิชา เช่น ภาษาไทย, ภาษาอังกฤษ..." autocomplete="off"><button id="clearSearch" type="button" aria-label="ล้างการค้นหา"><i class="ci ci-x" aria-hidden="true"></i></button></div>
   </div>
   <div class="section-row"><h2 class="section-title" id="subjects">เลือกวิชา</h2><span class="subject-count" id="subjectCount">0 วิชา</span></div>
   <div class="day-tabs" id="dayTabs">
@@ -239,14 +262,14 @@ body:not(.in-page) footer{padding-top:32px}
 
 <section class="page-view" id="pageView">
   <div class="page-loader" id="pageLoader">
-    <div class="page-loader-logo">📖 EXAM HUB</div>
+    <div class="page-loader-logo"><i class="ci ci-book" aria-hidden="true"></i> EXAM HUB</div>
     <div class="page-loader-spinner"></div>
     <div class="page-loader-text">กำลังโหลดเนื้อหา...</div>
   </div>
   <iframe id="pageViewFrame" title="เนื้อหาวิชา"></iframe>
 </section>
 
-<footer>📖 EXAM HUB · เรียนให้เข้าใจ แล้วทำข้อสอบให้มั่นใจ</footer><button class="back-top" id="backTop" aria-label="กลับด้านบน">↑</button>
+<footer><i class="ci ci-book" aria-hidden="true"></i> EXAM HUB · เรียนให้เข้าใจ แล้วทำข้อสอบให้มั่นใจ</footer><button class="back-top" id="backTop" aria-label="กลับด้านบน"><i class="ci ci-up" aria-hidden="true"></i></button>
 
 <script>
 /*
@@ -254,6 +277,40 @@ body:not(.in-page) footer{padding-top:32px}
   (อ่านจากไฟล์วิชาแต่ละไฟล์ + hub.config.json) จึงไม่ต้องแก้ index.html เมื่อเพิ่มวิชาใหม่
   รูปแบบ: { days:[{key,label}], subjects:[{id,icon,name,examDay,order,topics:[ชื่อบท...]}] }
 */
+const noEmoji = t => String(t || '').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, '').trim();
+function subjectIcon(s){
+  const k = (s.id + ' ' + s.name).toLowerCase();
+  const map = [[/อังกฤษ|english|eng/,'Aa','#7c3aed'],[/ไทย|thai/,'ก','#db2777'],[/คณิต|math/,'x²','#2563eb'],
+    [/ฟิสิกส์|physic/,'F','#0891b2'],[/เคมี|chem/,'H₂','#059669'],[/ชีว|bio/,'DNA','#65a30d'],
+    [/สังคม|ประวัติ|social|history/,'ส','#d97706'],[/คอม|วิทยาการ|computer/,'&lt;/&gt;','#475569']];
+  const m = map.find(x => x[0].test(k));
+  return `<span class="subj" style="--c:${m ? m[2] : '#356ae6'}">${m ? m[1] : '<i class="ci ci-book"></i>'}</span>`;
+}
+const HOME_CSS = `.hub-home{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;min-height:44px;width:auto!important;padding:6px 16px 6px 7px!important;border:1px solid #dbe2f5!important;border-radius:99px!important;background:#fff!important;color:#182a5c!important;font:700 14px/1 "IBM Plex Sans Thai",Tahoma,sans-serif!important;box-shadow:0 6px 20px rgba(16,24,40,.18)!important;cursor:pointer}
+.hub-home:active{transform:scale(.96)}
+.hub-home:focus-visible{outline:3px solid #8b9cf3;outline-offset:2px}
+.hub-home .hh{display:block;position:relative;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#356ae6)}
+.hub-home .hh:before,.hub-home .hh:after{content:"";position:absolute;background:#fff}
+.hub-home .hh:before{left:7px;top:7px;width:18px;height:18px;clip-path:polygon(50% 0,100% 45%,84% 45%,84% 100%,16% 100%,16% 45%,0 45%)}
+.hub-home .hh:after{left:14px;top:19px;width:4px;height:6px;background:#356ae6;border-radius:2px 2px 0 0}`;
+const HOME_HTML = '<span class="hh" aria-hidden="true"></span><span>หน้าหลัก</span>';
+document.head.insertAdjacentHTML('beforeend', `<style>${HOME_CSS}</style>`);
+function upgradeHomeButton(){
+  let found = false;
+  try {
+    const doc = pageFrame.contentDocument;
+    doc.querySelectorAll('button, a, [onclick]').forEach(el => {
+      const hint = [el.id, el.getAttribute('class'), el.getAttribute('onclick'), el.getAttribute('href')].join(' ');
+      const label = noEmoji(el.textContent);
+      if (/exam-hub-home|goHome|home-?btn|btn-?home|\/home\b/i.test(hint) || /^[←‹\s]*(กลับ)?\s*(สู่)?\s*(หน้าหลัก|หน้าแรก|home)$/i.test(label) || el.textContent.trim() === '🏠') {
+        el.classList.add('hub-home');
+        el.innerHTML = HOME_HTML;
+        found = true;
+      }
+    });
+    if (found) doc.head.insertAdjacentHTML('beforeend', `<style>${HOME_CSS}</style>`);
+  } catch (e) {}
+}
 let subjects = [];
 let DAYS = [];
 
@@ -275,9 +332,9 @@ function renderSubjectGrid() {
     btn.onclick = () => openSubject(s.id);
     const dayLabel = (DAYS.find(d => d.key === s.examDay) || {}).label || '';
     btn.innerHTML = `
-      <span class="card-icon">${s.icon || ''}</span>
-      <span><b>${s.name}</b><small>${s.topics.length} บทเนื้อหา · แตะเพื่อเริ่ม</small>${dayLabel ? `<span class="subject-day-badge">📅 ${dayLabel}</span>` : ''}</span>
-      <span class="arrow">→</span>
+      <span class="card-icon">${subjectIcon(s)}</span>
+      <span><b>${noEmoji(s.name)}</b><small>${s.topics.length} บทเนื้อหา · แตะเพื่อเริ่ม</small>${dayLabel ? `<span class="subject-day-badge"><i class="ci ci-cal" aria-hidden="true"></i> ${noEmoji(dayLabel)}</span>` : ''}</span>
+      <span class="arrow"><i class="ci ci-next" aria-hidden="true"></i></span>
     `;
     grid.appendChild(btn);
   });
@@ -320,6 +377,7 @@ const pageFrame = document.getElementById('pageViewFrame');
 const pageLoader = document.getElementById('pageLoader');
 pageFrame.addEventListener('load', () => {
   pageLoader.classList.remove('show');
+  upgradeHomeButton();
 });
 
 // ติดตามว่า iframe กำลังโหลดวิชาไหนอยู่ เพื่อไม่สั่งให้ iframe "เปลี่ยนหน้า" โดยไม่จำเป็น
@@ -436,7 +494,7 @@ function renderDayTabs(){
     b.className = 'day-tab' + (d.key === activeDay ? ' active' : '');
     b.dataset.day = d.key;
     b.type = 'button';
-    b.textContent = d.label;
+    b.textContent = noEmoji(d.label);
     dayTabs.appendChild(b);
   });
 }
