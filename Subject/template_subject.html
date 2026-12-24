@@ -3333,19 +3333,4 @@ showTopic(0);
 </script><button class="to-top" type="button" aria-label="เลื่อนขึ้นบน"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button><button class="to-top" type="button" aria-label="เลื่อนขึ้นบน"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
 
 
-<script>
-(async function showExamDay(){
-  try {
-    const { days } = await (await fetch('subjects.json')).json();
-    const d = days.find(x => x.key === SUBJECT.examDay);
-    if (!d) return;
-    const n = Math.round((new Date(d.date + 'T00:00') - new Date().setHours(0,0,0,0)) / 864e5);
-    const el = document.createElement('div');
-    el.textContent = 'วันสอบ ' + d.label + (n > 0 ? ' · อีก ' + n + ' วัน' : n === 0 ? ' · วันนี้' : '');
-    el.style.cssText = 'width:fit-content;margin:8px auto;padding:7px 16px;border-radius:99px;border:1.5px solid #f59e0b;color:#f59e0b;font-weight:800;font-size:14px';
-    const bar = document.querySelector('.progress');
-    if (bar) bar.before(el); else document.body.prepend(el);
-  } catch (e) {}
-})();
-</script>
 </body></html>
