@@ -311,6 +311,11 @@ function upgradeHomeButton(){
     if (found) doc.head.insertAdjacentHTML('beforeend', `<style>${HOME_CSS}</style>`);
   } catch (e) {}
 }
+const examLeft = date => {
+  if (!date) return '';
+  const n = Math.round((new Date(date + 'T00:00') - new Date().setHours(0,0,0,0)) / 864e5);
+  return n > 0 ? `อีก ${n} วัน` : n === 0 ? 'สอบวันนี้' : '';
+};
 let subjects = [];
 let DAYS = [];
 
@@ -330,7 +335,8 @@ function renderSubjectGrid() {
     btn.dataset.search = (s.name + ' ' + s.topics.join(' ')).toLowerCase();
     btn.dataset.day = s.examDay || '';
     btn.onclick = () => openSubject(s.id);
-    const dayLabel = (DAYS.find(d => d.key === s.examDay) || {}).label || '';
+    const day = DAYS.find(d => d.key === s.examDay);
+    const dayLabel = day ? [day.label, examLeft(day.date)].filter(Boolean).join(' · ') : '';
     btn.innerHTML = `
       <span class="card-icon">${subjectIcon(s)}</span>
       <span><b>${noEmoji(s.name)}</b><small>${s.topics.length} บทเนื้อหา · แตะเพื่อเริ่ม</small>${dayLabel ? `<span class="subject-day-badge"><i class="ci ci-cal" aria-hidden="true"></i> ${noEmoji(dayLabel)}</span>` : ''}</span>
@@ -494,7 +500,7 @@ function renderDayTabs(){
     b.className = 'day-tab' + (d.key === activeDay ? ' active' : '');
     b.dataset.day = d.key;
     b.type = 'button';
-    b.textContent = noEmoji(d.label);
+    b.textContent = [noEmoji(d.label), examLeft(d.date)].filter(Boolean).join(' · ');
     dayTabs.appendChild(b);
   });
 }
